@@ -209,3 +209,10 @@ AUDIT_REPORT.local.md
 # Personal / report documents (not for publication)
 PROJECT_II_FINAL_REPORT_IIT_Group_6.md
 LIMATA_LINKEDIN_BRIEF.md
+
+# Local scratch listings
+file_list.txt
+git_ls_*.txt
+apps/dd.txt
+apps/ai-service/dump.txt
+/models/
