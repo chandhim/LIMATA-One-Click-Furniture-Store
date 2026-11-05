@@ -57,3 +57,6 @@ next-env.d.ts
 uploads/
 temp/
 ```
+
+# allow the committed template
+!.env.example
