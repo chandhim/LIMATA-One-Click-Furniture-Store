@@ -4,7 +4,8 @@ import axios from 'axios';
 import FormData from 'form-data';
 
 async function runTest() {
-    const secret = "limata_super_secret_2026_secure_key";
+    const secret = process.env.JWT_SECRET;
+    if (!secret) throw new Error("JWT_SECRET must be set in the environment");
     const token = jwt.sign({ id: "test", role: "USER" }, secret, { expiresIn: "30d" });
 
     const form = new FormData();

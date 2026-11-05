@@ -13,7 +13,8 @@ import jwt from "jsonwebtoken";
 import { loadProjectEnv } from "./src/config/load-env";
 loadProjectEnv();
 
-const JWT_SECRET = process.env.JWT_SECRET || "fallback_secret_for_dev"; // from config
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) throw new Error("JWT_SECRET must be set in the environment");
 
 function getToken() {
   return jwt.sign(

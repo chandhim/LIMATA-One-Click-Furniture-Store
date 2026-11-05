@@ -36,6 +36,21 @@ async function notifyCustomer(userId: string, title: string, message: string) {
   }
 }
 
+// PayHere credentials come only from the environment. There is deliberately no
+// fallback value: a missing variable must fail loudly rather than sign with a default.
+export function getPayHereConfig() {
+  const merchantId = process.env.PAYHERE_MERCHANT_ID;
+  const merchantSecret = process.env.PAYHERE_MERCHANT_SECRET;
+
+  if (!merchantId || !merchantSecret) {
+    throw new Error(
+      "PAYHERE_MERCHANT_ID and PAYHERE_MERCHANT_SECRET must be configured",
+    );
+  }
+
+  return { merchantId, merchantSecret };
+}
+
 export function generatePaymentHash(
   orderId: string,
   amount: number,
@@ -43,10 +58,7 @@ export function generatePaymentHash(
 ) {
   // Generate the MD5 hash required by PayHere to securely initiate a payment session from the client
   // The hash prevents tampering with the order amount and ID during the checkout redirect
-  const merchantId = process.env.PAYHERE_MERCHANT_ID || "1236345";
-  const merchantSecret =
-    process.env.PAYHERE_MERCHANT_SECRET ||
-    "NzYwODc2MTk3MzIyMDMxMzkxMDgwNjU1MTU1OTMyOTAzNzMxMzk=";
+  const { merchantId, merchantSecret } = getPayHereConfig();
 
   const formattedAmount = amount.toFixed(2);
   const secretMd5 = crypto
@@ -83,10 +95,7 @@ interface PayHereNotification {
 // Verifies the authenticity of server-to-server notifications sent by PayHere (webhook payload)
 // It recalculates the MD5 signature using the secret and compares it to the provided md5sig
 export function verifyPayHereSignature(body: PayHereNotification): boolean {
-  const merchantId = process.env.PAYHERE_MERCHANT_ID || "1236345";
-  const merchantSecret =
-    process.env.PAYHERE_MERCHANT_SECRET ||
-    "NzYwODc2MTk3MzIyMDMxMzkxMDgwNjU1MTU1OTMyOTAzNzMxMzk=";
+  const { merchantId, merchantSecret } = getPayHereConfig();
 
   const {
     merchant_id,

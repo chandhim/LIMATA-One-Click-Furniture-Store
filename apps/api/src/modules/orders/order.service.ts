@@ -463,11 +463,8 @@ export async function confirmPayherePaymentClientSide(orderId: string, userId: s
   if (process.env.NODE_ENV !== "production") {
     console.log("[DEV MODE] Simulating successful PayHere webhook for attempt", orderId);
     try {
-      const { processPayHereNotification } = await import("../payments/payment.service.js");
-      const merchantId = process.env.PAYHERE_MERCHANT_ID || "1236345";
-      const merchantSecret =
-        process.env.PAYHERE_MERCHANT_SECRET ||
-        "NzYwODc2MTk3MzIyMDMxMzkxMDgwNjU1MTU1OTMyOTAzNzMxMzk=";
+      const { processPayHereNotification, getPayHereConfig } = await import("../payments/payment.service.js");
+      const { merchantId, merchantSecret } = getPayHereConfig();
       const crypto = await import("crypto");
       
       const secretMd5 = crypto.createHash("md5").update(merchantSecret).digest("hex").toUpperCase();

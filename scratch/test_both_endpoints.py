@@ -1,4 +1,4 @@
-import requests, json
+import os, requests, json
 
 payload = {
     "preferences": {
@@ -31,7 +31,7 @@ payload = {
 
 print("--- Testing Cloud Run (remote) ---")
 try:
-    r = requests.post("https://limata-ai-657932760235.asia-south1.run.app/recommend", json=payload, timeout=10)
+    r = requests.post(os.environ["AI_SERVICE_URL"].rstrip("/") + "/recommend", json=payload, timeout=10)
     print("Status:", r.status_code)
     print("Response:", r.text)
 except Exception as e:

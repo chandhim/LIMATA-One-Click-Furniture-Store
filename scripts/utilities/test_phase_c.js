@@ -5,7 +5,8 @@ require('dotenv').config({ path: './apps/api/.env' });
 
 const prisma = new PrismaClient();
 const API_URL = 'http://localhost:4000/api';
-const JWT_SECRET = process.env.JWT_SECRET || 'limata_super_secret_2026_secure_key'; // Default from .env
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) throw new Error('JWT_SECRET must be set in the environment');
 
 function makeToken(userId, role = 'CUSTOMER') {
   return jwt.sign({ id: userId, role }, JWT_SECRET, { expiresIn: '30d' });

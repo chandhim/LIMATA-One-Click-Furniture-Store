@@ -197,3 +197,15 @@ env/
 # Optional generated Python runtime folders
 Python/
 Python/**
+
+# Local data dumps and backups (contain customer data; never commit)
+backups/
+scratch/db_orders_backup.json
+*.dump
+
+# Local audit output (never commit)
+AUDIT_REPORT.local.md
+
+# Personal / report documents (not for publication)
+PROJECT_II_FINAL_REPORT_IIT_Group_6.md
+LIMATA_LINKEDIN_BRIEF.md
